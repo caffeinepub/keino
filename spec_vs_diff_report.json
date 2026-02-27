@@ -1,0 +1,60 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-27T01:52:39.118Z",
+  "summary": "The diff updates the currency formatting utility in frontend/src/lib/utils.ts to use INR/₹ with en-IN locale, which is the central change needed. The file summaries confirm all sections (SummaryDashboard, PicklesSalesSection, InvestmentsSection, ProductsSection, CustomerOrdersSection) use the shared formatCurrency utility. However, no direct diff evidence shows the individual component files were modified — only the utility and metadata files changed.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "All monetary values in the Pickles Sales table display the ₹ symbol",
+      "reason": "No diff evidence shows frontend/src/components/PicklesSalesSection.tsx was modified. While the utility was updated, we cannot confirm the component actually calls formatCurrency or was updated to use it.",
+      "evidence": [
+        "frontend/src/lib/utils.ts",
+        "frontend-file-summaries.txt"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "All monetary values in the Investments table (amount invested, return/profit) display the ₹ symbol",
+      "reason": "No diff evidence shows frontend/src/components/InvestmentsSection.tsx was modified.",
+      "evidence": [
+        "frontend/src/lib/utils.ts",
+        "frontend-file-summaries.txt"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "All monetary values in the Customer Orders table (unit price, total) display the ₹ symbol",
+      "reason": "No diff evidence shows frontend/src/components/CustomerOrdersSection.tsx was modified.",
+      "evidence": [
+        "frontend/src/lib/utils.ts",
+        "frontend-file-summaries.txt"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "All product prices in the Products table display the ₹ symbol",
+      "reason": "No diff evidence shows frontend/src/components/ProductsSection.tsx was modified.",
+      "evidence": [
+        "frontend/src/lib/utils.ts",
+        "frontend-file-summaries.txt"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "All three stat cards in the Summary Dashboard display the ₹ symbol",
+      "reason": "No diff evidence shows frontend/src/components/SummaryDashboard.tsx was modified.",
+      "evidence": [
+        "frontend/src/lib/utils.ts",
+        "frontend-file-summaries.txt"
+      ]
+    }
+  ],
+  "hallucinated_features": [],
+  "confidence": 0.45,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/lib/utils.ts",
+    "project_state.json"
+  ]
+}

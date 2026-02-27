@@ -1,0 +1,72 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Convert currency to Indian Rupees (₹)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Update all currency formatting throughout the frontend to display monetary values in Indian Rupees (₹) instead of the current currency symbol",
+      "acceptanceCriteria": [
+        "All monetary values in the Pickles Sales table display the ₹ symbol",
+        "All monetary values in the Investments table (amount invested, return/profit) display the ₹ symbol",
+        "All monetary values in the Customer Orders table (unit price, total) display the ₹ symbol",
+        "All product prices in the Products table display the ₹ symbol",
+        "All three stat cards in the Summary Dashboard (total sales revenue, total investment, total returns/profit) display the ₹ symbol",
+        "The currency formatting utility in frontend/src/lib/utils.ts is updated to use INR / ₹ locale formatting",
+        "No USD or other currency symbols appear anywhere in the UI"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/lib/utils.ts",
+          "operation": "modify",
+          "description": "Update the currency formatting utility function to use Indian Rupees (INR) with the ₹ symbol. Change the Intl.NumberFormat configuration to use 'en-IN' locale and 'INR' currency code instead of the current currency settings. This will automatically format all monetary values throughout the application with the ₹ symbol and Indian number formatting conventions."
+        },
+        {
+          "path": "frontend/src/components/PicklesSalesSection.tsx",
+          "operation": "modify",
+          "description": "Verify that the price column in the Pickles Sales table uses the updated currency formatting utility from utils.ts to display values with the ₹ symbol. Ensure all price displays call the formatCurrency function."
+        },
+        {
+          "path": "frontend/src/components/InvestmentsSection.tsx",
+          "operation": "modify",
+          "description": "Verify that the amount invested and return/profit columns in the Investments table use the updated currency formatting utility from utils.ts to display values with the ₹ symbol. Ensure all monetary displays call the formatCurrency function."
+        },
+        {
+          "path": "frontend/src/components/CustomerOrdersSection.tsx",
+          "operation": "modify",
+          "description": "Verify that the unit price and total columns in the Customer Orders table use the updated currency formatting utility from utils.ts to display values with the ₹ symbol. Ensure all price displays call the formatCurrency function."
+        },
+        {
+          "path": "frontend/src/components/ProductsSection.tsx",
+          "operation": "modify",
+          "description": "Verify that the price column in the Products table uses the updated currency formatting utility from utils.ts to display values with the ₹ symbol. Ensure all price displays call the formatCurrency function."
+        },
+        {
+          "path": "frontend/src/components/SummaryDashboard.tsx",
+          "operation": "modify",
+          "description": "Verify that all three stat cards (total sales revenue, total investment, total returns/profit) use the updated currency formatting utility from utils.ts to display values with the ₹ symbol. Ensure all monetary displays call the formatCurrency function."
+        },
+        {
+          "path": "frontend/src/components/OrderForm.tsx",
+          "operation": "modify",
+          "description": "Verify that the computed total price display in the order form uses the updated currency formatting utility from utils.ts to display the value with the ₹ symbol. Ensure the total display calls the formatCurrency function."
+        },
+        {
+          "path": "frontend/src/components/PickleSalesForm.tsx",
+          "operation": "modify",
+          "description": "Review the form to ensure any price displays or labels use the updated currency formatting utility from utils.ts if applicable. Verify consistency with the ₹ symbol formatting."
+        },
+        {
+          "path": "frontend/src/components/InvestmentForm.tsx",
+          "operation": "modify",
+          "description": "Review the form to ensure any amount displays or labels use the updated currency formatting utility from utils.ts if applicable. Verify consistency with the ₹ symbol formatting."
+        },
+        {
+          "path": "frontend/src/components/ProductForm.tsx",
+          "operation": "modify",
+          "description": "Review the form to ensure any price displays or labels use the updated currency formatting utility from utils.ts if applicable. Verify consistency with the ₹ symbol formatting."
+        }
+      ]
+    }
+  ]
+}

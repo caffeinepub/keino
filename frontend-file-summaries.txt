@@ -1,0 +1,16 @@
+{
+  "frontend/src/index.css": "Global styles with OKLCH color system using a forest green primary accent, warm off-white background, and DM Sans/DM Serif Display fonts for a clean minimal aesthetic.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with DM Sans/DM Serif Display font families, custom card shadow utilities, and the full OKLCH color token system.",
+  "frontend/src/hooks/useQueries.ts": "All React Query hooks for backend integration — CRUD mutations for pickle sales, investments, products, and orders, plus summary stats queries with automatic cache invalidation.",
+  "frontend/src/lib/utils.ts": "Utility helpers for class merging, currency formatting (now using Indian Rupees ₹ with en-IN locale and INR currency), and ICP nanosecond timestamp conversion to/from date input strings.",
+  "frontend/src/components/SummaryDashboard.tsx": "Three stat cards showing total pickles sales revenue, total investment, and total returns/profit fetched live from the backend.",
+  "frontend/src/components/PickleSalesForm.tsx": "Controlled form component for adding or editing a pickle sale record with validation, rendered inside a Dialog.",
+  "frontend/src/components/PicklesSalesSection.tsx": "Full pickles sales section with a data table, add/edit dialog, and delete confirmation alert dialog wired to backend CRUD operations.",
+  "frontend/src/components/InvestmentForm.tsx": "Controlled form component for adding or editing an investment record with validation, rendered inside a Dialog.",
+  "frontend/src/components/InvestmentsSection.tsx": "Full investments section with a data table, add/edit dialog, and delete confirmation alert dialog wired to backend CRUD operations.",
+  "frontend/src/App.tsx": "Root app layout with sticky header (now including Products and Orders nav links), five scrollable sections (Overview, Pickles, Investments, Products, Customer Orders), and a branded footer.",
+  "frontend/src/components/ProductForm.tsx": "Controlled form component for adding or editing a food product (name + price) with validation, rendered inside a Dialog.",
+  "frontend/src/components/ProductsSection.tsx": "Full products section with a data table listing product name and price, add/edit dialog, and delete confirmation alert dialog wired to backend CRUD operations.",
+  "frontend/src/components/OrderForm.tsx": "Controlled form component for placing or editing a customer order with a product selector dropdown (from Products list), quantity input, and real-time computed total display.",
+  "frontend/src/components/CustomerOrdersSection.tsx": "Full customer orders section with a data table showing date, product, quantity, unit price, and total, plus place/edit dialog and delete confirmation alert dialog wired to backend CRUD operations."
+}

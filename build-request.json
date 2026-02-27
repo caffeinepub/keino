@@ -1,0 +1,43 @@
+{
+  "kind": "build_request",
+  "title": "Convert currency to Indian Rupees (₹)",
+  "projectName": "Keino",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Update all currency formatting throughout the frontend to display monetary values in Indian Rupees (₹) instead of the current currency symbol. This applies to: price fields in Pickles Sales, amount invested and return/profit fields in Investments, unit price and total columns in Customer Orders, product prices in Products, and all summary stat cards in the Summary Dashboard.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-convert-currency"
+        ],
+        "quotes": [
+          "Convert currency to rupee"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All monetary values in the Pickles Sales table display the ₹ symbol",
+        "All monetary values in the Investments table (amount invested, return/profit) display the ₹ symbol",
+        "All monetary values in the Customer Orders table (unit price, total) display the ₹ symbol",
+        "All product prices in the Products table display the ₹ symbol",
+        "All three stat cards in the Summary Dashboard (total sales revenue, total investment, total returns/profit) display the ₹ symbol",
+        "The currency formatting utility in frontend/src/lib/utils.ts is updated to use INR / ₹ locale formatting",
+        "No USD or other currency symbols appear anywhere in the UI"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not change backend data models or stored values — only the frontend display formatting should change",
+    "Do not modify files under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, or frontend/src/components/ui"
+  ],
+  "nonGoals": [
+    "Currency conversion of existing stored numeric values",
+    "Adding a currency selector or multi-currency support",
+    "Changes to backend schema or API"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}
